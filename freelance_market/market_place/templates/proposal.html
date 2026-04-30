@@ -1,0 +1,71 @@
+{% extends 'dashboard.html' %}
+
+{% block dashboard_content %}
+
+<h4 class="mb-4">
+    {% if user_role == 'freelancer' %}
+    My Proposals
+    {% else %}
+    Proposals Received
+    {% endif %}
+</h4>
+
+{% for bid in bids %}
+<div class="card p-3 mb-3 shadow-sm">
+
+    <!-- TOP: Freelancer Info -->
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            {% if user_role == 'client' %}
+            <img src="{{ bid.freelancer.profile.profile_pic.url }}" class="rounded-circle me-2" width="40" height="40">
+            <a href="{% url 'profile_detail' bid.freelancer.profile.id %}" class="btn btn-outline-primary btn-sm">
+                View Profile
+            </a>
+            {% endif %}
+            <strong>{{ bid.freelancer.username }}</strong>
+            <br>
+            <small class="text-muted">
+                {{ bid.freelancer.profile.location }}
+            </small>
+            <br>
+            <strong>{{ bid.job.title }}</strong>
+        </div>
+
+        <strong class="text-success">${{ bid.amount }}</strong>
+    </div>
+
+    <!-- Proposal text -->
+    <p class="mt-2 text-muted">{{ bid.proposal }}</p>
+
+    <!-- Status / Actions -->
+    {% if user_role == 'client' %}
+    <div class="d-flex gap-2">
+
+        {% if bid.status == 'pending' %}
+        <a href="{% url 'accept_bid' bid.id %}" class="btn btn-success btn-sm">
+            Accept
+        </a>
+        <a href="{% url 'reject_bid' bid.id %}" class="btn btn-danger btn-sm">
+            Reject
+        </a>
+        {% elif bid.status == 'accepted' %}
+        <span class="badge bg-success">Accepted</span>
+        {% else %}
+        <span class="badge bg-danger">Rejected</span>
+        {% endif %}
+
+    </div>
+    {% else %}
+    <span class="badge 
+            {% if bid.status == 'pending' %}bg-warning text-dark
+            {% elif bid.status == 'accepted' %}bg-success
+            {% else %}bg-danger
+            {% endif %}">
+        {{ bid.status }}
+    </span>
+    {% endif %}
+
+</div>
+{% endfor %}
+
+{% endblock %}

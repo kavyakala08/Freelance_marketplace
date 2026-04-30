@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card p-4 shadow">
+
+        <div class="text-center">
+            <img src="{{ profile.profile_pic.url }}" class="rounded-circle mb-3" width="120">
+            <h3>{{ profile.user.username }}</h3>
+            <p>{{ profile.location }}</p>
+
+            {% if profile.freelancerdetails %}
+            <h5>{{ profile.freelancerdetails.title }}</h5>
+
+            <p><strong>Hourly Rate:</strong> ${{ profile.freelancerdetails.hourly_rate }}</p>
+
+            <h6>Skills</h6>
+            <p>{{ profile.freelancerdetails.skills }}</p>
+            {% endif %}
+
+        </div>
+        <a href="{% url 'chat' profile.user.id %}" class="btn btn-success mt-3">
+            Hire Me
+        </a>
+        <h5 class="mt-4">Reviews</h5>
+
+        {% for review in reviews %}
+        <div class="border p-2 mb-2 rounded">
+
+            <strong>{{ review.reviewer.username }}</strong>
+
+            <div>
+                {% for i in "12345" %}
+                {% if forloop.counter <= review.rating %} <i class="bi bi-star-fill text-warning"></i>
+                    {% else %}
+                    <i class="bi bi-star text-muted"></i>
+                    {% endif %}
+                    {% endfor %}
+            </div>
+
+            <p class="mb-0">{{ review.comment }}</p>
+
+        </div>
+        {% empty %}
+        <p>No reviews yet.</p>
+        {% endfor %}
+    </div>
+
+    {% endblock %}

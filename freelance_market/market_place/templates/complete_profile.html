@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center mt-5 mb-5 p-3">
+    <div class="border shadow-sm bg-white p-4 p-md-5" 
+     style="max-width: 500px; width: 95%; border-radius: 50px;">
+        
+        <div class="text-center mb-4">
+            <h3 class="fw-bold" style="color: #40a0f3;">
+                {% if user_role == 'freelancer' %}
+                    Complete your Freelancer Account
+                {% elif user_role == 'client' %}
+                    Complete your Client Account
+                {% else %}
+                    Complete your Profile
+                {% endif %}
+            </h3>
+            <p class="text-muted" style="font-size: 12px;">Help us customize your experience on TalentArc.</p>
+        </div>
+
+        <form action="" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            {% for field in p_form %}
+                <div class="mb-4"> <label class="form-label fw-bold text-dark" style="font-size:12px; margin-left: 10px;">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <div class="form-text text-muted" style="font-size:10px; margin-left: 10px;">{{ field.help_text }}</div>
+                    {% endif %}
+                    {% if field.errors %}
+                        <div class="text-danger" style="font-size:10px;">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <hr class="my-4" style="opacity: 0.1;">
+
+            {% for field in d_form %}
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-dark" style="font-size:12px; margin-left: 10px;">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <div class="form-text text-muted" style="font-size:10px; margin-left: 10px;">{{ field.help_text }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary rounded-pill w-100 py-2 mt-3 fw-bold shadow-sm">
+                Save & Get Started
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

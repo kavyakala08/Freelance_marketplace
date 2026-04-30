@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center mt-5 mb-5">
+    <div class="row border rounded-4 shadow-sm bg-light overflow-hidden w-100" style="max-width: 900px;">
+
+        <div class="col-md-6  d-md-flex  p-1 align-items-center">
+
+            <img class="img-fluid-custom img-fluid w-100" src="{% static 'images/signup.jpg' %}" alt="Signup"
+                style="object-fit: cover;">
+        </div>
+
+        <div class="col-md-6 p-5">
+            <div class="mb-4">
+                <h3 class="fw-bold" style="color: #1E88E5;">Register</h3>
+                <hr class="w-100">
+            </div>
+
+            <form action="" method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+
+                <div class="mb-3 text-start">
+                    <label class="form-label fw-bold text-secondary" style="font-size: 12px;">
+                        Username
+                    </label>
+                    {{ form.username }}
+                    {% for error in form.username.errors %}
+                    <div class="text-danger fw-bold" style="font-size: 11px;">
+                        {{ error }}
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3 text-start">
+                    <label class="form-label fw-bold text-secondary" style="font-size: 12px;">
+                        Email
+                    </label>
+                    {{ form.email }}
+                    {% for error in form.email.errors %}
+                    <div class="text-danger fw-bold" style="font-size: 11px;">
+                        {{ error }}
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3 text-start">
+                    <label class="form-label fw-bold text-secondary" style="font-size: 12px;">
+                        Password
+                    </label>
+                    {{ form.password1 }}
+                    {% for error in form.password1.errors %}
+                    <div class="text-danger fw-bold" style="font-size: 11px;">
+                        {{ error }}
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3 text-start">
+                    <label class="form-label fw-bold text-secondary" style="font-size: 12px;">
+                        Confirm Password
+                    </label>
+                    {{ form.password2 }}
+                    {% for error in form.password2.errors %}
+                    <div class="text-danger fw-bold" style="font-size: 11px;">
+                        {{ error }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% if field.errors %}
+                {% if field.help_text %}
+                <div class="form-text text-danger" style="font-size: 10px;">
+                    <strong>Note:</strong> {{ field.help_text }}
+                </div>
+                {% endif %}
+
+                {% for error in field.errors %}
+                <div class="text-danger fw-bold" style="font-size: 11px;">
+                    {{ error }}
+                </div>
+                {% endfor %}
+                {% endif %}
+
+
+
+                <button type="submit" class="btn btn-primary rounded-pill w-100 py-2 mt-3 fw-bold">
+                    Sign Up
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+</div>
+
+{% endblock %}

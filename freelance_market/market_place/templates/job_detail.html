@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container mt-4">
+
+    <div class="card p-4 shadow-sm">
+
+       <div class="container mt-4">
+
+    <div class="card p-4 shadow-sm">
+
+        <!-- Job Info -->
+        <h3>{{ job.title }}</h3>
+
+        
+        <div class="mb-3">
+            <span class="badge bg-primary">{{ job.category.name }}</span>
+            <span class="text-success">${{ job.budget }}</span>
+            <span>Deadline: {{ job.deadline }}</span>
+        </div>
+
+        <!-- Description -->
+        <h5>Description</h5>
+        <p>{{ job.description }}</p>
+
+       {% if request.user.profile.role == 'freelancer' %}
+
+    <h5>Submit Proposal</h5>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        {{ form.amount }}
+        {{ form.proposal }}
+
+        <button class="btn btn-primary mt-2">Submit Proposal</button>
+    </form>
+
+{% endif %}
+    </div>
+
+</div>
+    </div>
+
+</div>
+{% endblock %}

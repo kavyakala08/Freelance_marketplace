@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<main class="home_intro mt-5 mb-5">
+    <div class="intro_top">
+     <h1> Hire Top Freelancers For </h1>
+           <h1>Any Job </h1>
+    </div>
+    <div class="intro_middle">
+            <h6>Find experts for design, development, writing and more</h6>
+
+    </div>
+    <div class="intro_bottom">
+      <form class="d-flex" method="GET" action="{% url 'search' %}">
+        <input class="form-control me-2 rounded-pill" name="q" type="search" placeholder="eg.UI/UX Designer" aria-label="Search" w-75>
+        <button class="btn btn-primary rounded-pill" type="submit">Search</button>
+      </form>
+    </div>
+    
+</main>
+{% endblock %}

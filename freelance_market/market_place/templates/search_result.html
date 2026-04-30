@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container">
+
+    <div class="row g-3">  
+
+<h4>Results for "{{ query }}"</h4>
+
+<h5 class="mt-4">Jobs</h5>
+{% for job in jobs %}
+    <div class="card p-3 mb-2">
+        <h6>{{ job.title }}</h6>
+        <p>{{ job.description|truncatewords:15 }}</p>
+        <small>Category: {{ job.category.name }}</small>
+    </div>
+{% empty %}
+    <p>No jobs found</p>
+{% endfor %}
+
+<h5 class="mt-4">Freelancers</h5>
+{% for f in freelancers %}
+    <div class="card p-3 mb-2">
+        <h6>{{ f.profile.user.username }}</h6>
+        <p>{{ f.title }}</p>
+        <p><small>Skills: {{ f.skills }}</small></p>
+    </div>
+{% empty %}
+    <p>No freelancers found</p>
+{% endfor %}
+
+
+</div>
+</div>
+{% endblock %}

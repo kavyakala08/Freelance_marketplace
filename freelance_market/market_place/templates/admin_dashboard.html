@@ -1,0 +1,45 @@
+{% extends 'dashboard.html' %}
+{% load static %}
+{% block dashboard_content %}
+
+<h3 class="mb-4">Admin Dashboard</h3>
+
+<div class="row g-4">
+
+    <!-- Users -->
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3 text-center">
+            <h6>Total Users</h6>
+            <h3>{{ total_users }}</h3>
+        </div>
+    </div>
+
+    <!-- Jobs -->
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3 text-center">
+            <h6>Total Jobs</h6>
+            <h3>{{ total_jobs }}</h3>
+        </div>
+    </div>
+
+    <!-- Contracts -->
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3 text-center">
+            <h6>Contracts</h6>
+            <h3>{{ total_contracts }}</h3>
+        </div>
+    </div>
+
+    <!-- Earnings -->
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3 text-center">
+            <h6>Total Earnings</h6>
+            <h3>${{ total_earnings }}</h3>
+        </div>
+    </div>
+
+</div>
+
+
+
+{% endblock %}

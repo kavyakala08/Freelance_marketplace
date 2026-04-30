@@ -1,0 +1,21 @@
+{% extends 'dashboard.html' %}
+
+{% block dashboard_content %}
+
+<h4 class="mb-4">Your contracts</h4>
+{% for contract in contracts %}
+<div class="card p-3 mb-3">
+
+    <h5>{{ contract.job.title }}</h5>
+    <p>Freelancer: {{ contract.freelancer.username }}</p>
+
+    <a href="{% url 'contract_detail' contract.id %}" class="btn btn-primary btn-sm">
+        View Details
+    </a>
+
+</div>
+{% endfor %}
+
+
+
+{% endblock %}

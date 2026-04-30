@@ -1,0 +1,33 @@
+{% extends 'dashboard.html' %}
+{% load static %}
+{% block dashboard_content %}
+<div class="container d-flex justify-content-center align-items-center mt-5 mb-5 p-3">
+    <div class="border shadow-sm bg-white p-4 p-md-5" 
+     style="max-width: 700px; width: 95%; border-radius: 50px;">
+        
+        <div class="text-center mb-4">
+
+            <img src="{% static 'images/postjob.png' %}" 
+                 alt="" 
+                 class="img-fluid" 
+                 style="width:50px">
+
+            <div>
+                <h5 class="mb-1">Post a Job</h5>
+                <p class="mb-0">
+                    Tell us about your project and we will connect you with qualified freelancers
+                </p>
+                <hr>
+            </div>
+            <form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-primary w-75 rounded-pill">Post Job</button>
+</form>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

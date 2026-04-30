@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid p-0">
+    <div class="row g-0">
+        <button class="btn btn-primary d-md-none m-3" data-bs-toggle="collapse" data-bs-target="#sidebarMenu">
+            ☰ Menu
+        </button>
+        <div id="sidebarMenu" class="collapse d-md-block col-12 col-md-3 col-lg-2 sidebar border border-1"
+            style="background-color: #fff;">
+            <div class="p-5 pt-5">
+                <div class="brand mb-4 fw-bold fs-5" style="color: #40a0f3;">
+                    {% if user_role == 'freelancer' %}Freelancer Panel{% elif request.user.is_superuser %}Admin Panel {%
+                    else %} Client Panel{% endif %}
+                </div>
+
+                <ul class="nav flex-column gap-2">
+                    <li class="mt-2 mb-2">
+                        <small class="text-uppercase fw-bold text-muted">Professional</small>
+                    </li>
+                    {% if user_role == 'freelancer' %}
+                    <li class="nav-item"> <a href="{% url 'edit_profile' %}" class="nav-link px-0 text-primary"> <i
+                                class="bi bi-person-gear me-2 text-secondary"></i> Edit Profile </a></li>
+                    <li class="nav-item"><a href="{% url 'proposals' %}" class="nav-link px-0 text-primary"> <i
+                                class="bi bi-send me-2 text-secondary"></i> Proposals</a></li>
+                    <li class="nav-item"><i class="bi bi-chat-dots"></i><a href="{% url 'inbox' %}"
+                            class="nav-link px-0 text-primary"><i
+                                class="bi bi-chat-dots me-2 text-secondary"></i>Messages</a></li>
+                    <li class="nav-item"><a href="{% url 'contract' %}" class="nav-link px-0 text-primary"> <i
+                                class="bi bi-file-earmark-text me-2 text-secondary"></i>Contracts</a></li>
+                    <li class="nav-item"><a href="{% url 'earnings' %}" class="nav-link px-0 text-primary"><i
+                                class="bi bi-cash-stack me-2 text-secondary"></i> Earnings</a></li>
+                    {% elif request.user.is_superuser %}
+                    <li class="nav-item"><a href="{% url 'admin_dashboard' %}" class="nav-link px-0 text-primary"><i
+                                class="bi bi-speedometer2 me-3 text-secondary"></i>Home</a></li>
+                    <li class="nav-item"><a href="{% url 'inbox' %}" class="nav-link px-0 text-primary"><i
+                                class="bi bi-chat-dots me-3 text-secondary"></i>Messages</a></li>
+                    <li class="nav-item"><a href="{% url 'admin_users' %}" class="nav-link px-0 text-primary"><i
+                                class="bi bi-person-circle me-3 text-secondary"></i>Users</a></i></li>
+                    <li class="nav-item"><a href="{% url 'admin_jobs' %}" class="nav-link px-0 text-primary"><i
+                                class="bi bi-briefcase me-3 text-secondary"></i>Jobs</a></li>
+                    <li class="nav-item"><a href="{% url 'admin_payment' %}" class="nav-link px-0 text-primary"><i
+                                class="bi bi-wallet2 me-3 text-secondary"></i>Payment</a></li>
+                    <li class="nav-item text-nowrap"><a href="{% url 'admin_categories' %}"
+                            class="nav-link px-0 text-primary"> <i class="bi bi-tags me-3 text-secondary"></i>Categories
+                        </a></li>
+
+
+
+                    {% else %}
+                    <li class="nav-item"> <a href="{% url 'edit_profile' %}" class="nav-link px-0 text-primary"> <i
+                                class="bi bi-person-gear me-2 text-secondary"></i> Edit Profile </a></li>
+                    <li class="nav-item"> <a href="{% url 'myjob' %}" class="nav-link px-0 text-primary"> <i
+                                class="bi bi-person-workspace me-2 text-secondary"></i> My Jobs</a></li>
+                    <li class="nav-item"><a href="{% url 'post_job' %}" class="nav-link px-0 text-primary"><i
+                                class="bi bi-plus-circle me-2 text-secondary"></i>Post Job</a></li>
+                    <li class="nav-item"><a href="{% url 'inbox' %}" class="nav-link px-0 text-primary"><i
+                                class="bi bi-chat-dots me-2 text-secondary"></i>Messages</a></li>
+                    <li class="nav-item"><a href="{% url 'proposals' %}" class="nav-link px-0 text-primary"><i
+                                class="bi bi-send me-2 text-secondary"></i>Proposals</a></li>
+                    <li class="nav-item"><a href="{% url 'contract' %}" class="nav-link px-0 text-primary"> <i
+                                class="bi bi-file-earmark-text me-2 text-secondary"></i>Contracts</a></li>
+                    {% endif %}
+
+                    <li class="mt-4 mb-2">
+                        <small class="text-uppercase fw-bold text-muted">Account</small>
+                    </li>
+                    <li class="nav-item"><a href="{% url 'logout' %}" class="nav-link px-0 text-danger"> <i
+                                class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                    <li class="nav-item"><a href="{% url 'password_change' %}" class="nav-link px-0 text-primary"><i
+                                class="bi bi-lock me-2"></i>Password</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-9 col-lg-10 p-5 bg-white border-top border-1" style="min-height: 100vh;">
+            <h3 class="fw-bold">Welcome to your dashboard</h3>
+            {% if not request.user.is_superuser %}
+            <p class="text-muted fs-5">Manage your freelance projects easily.</p>
+            {% endif %}
+            {% block dashboard_content %}
+            {% endblock %}
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

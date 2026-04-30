@@ -1,0 +1,44 @@
+{% extends 'dashboard.html' %}
+
+{% block dashboard_content %}
+
+<h4 class="mb-4">Manage Categories</h4>
+
+<!-- Add Category -->
+<form method="POST" class="mb-4 d-flex gap-2">
+    {% csrf_token %}
+    {{ form.name }}
+    <button class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Add
+    </button>
+</form>
+
+<!-- Category List -->
+<table class="table">
+    <thead>
+        <tr>
+            <th>Category Name</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for category in categories %}
+        <tr>
+            <td>{{ category.name }}</td>
+            <td>
+                <a href="{% url 'delete_category' category.id %}" 
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Delete {{ category.name }}?');">
+                   <i class="bi bi-trash"></i>
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2" class="text-muted">No categories yet</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

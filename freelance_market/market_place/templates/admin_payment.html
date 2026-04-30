@@ -1,0 +1,28 @@
+{% extends 'dashboard.html' %}
+{% load static %}
+{% block dashboard_content %}
+<h4 class="mb-4">Payments</h4>
+
+<table class="table table-bordered bg-white">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Client</th>
+            <th>Budget</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for payment in payment %}
+        <tr>
+            <td>{{ payment.contract.job.title }}</td>
+            <td>{{ payment.contract.job.client}}</td>
+            <td>${{ payment.amount }}</td>
+            <td>{{ payment.status }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+{% endblock %}

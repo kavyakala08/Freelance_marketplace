@@ -1,0 +1,27 @@
+{% extends 'dashboard.html' %}
+{% load static %}
+{% block dashboard_content %}
+<table class="table">
+    <tr>
+        <th>Title</th>
+        <th>Client</th>
+        <th>Budget</th>
+        <th>Action</th>
+    </tr>
+
+    {% for job in jobs %}
+    <tr>
+        <td>{{ job.title }}</td>
+        <td>{{ job.client.username }}</td>
+        <td>${{ job.budget }}</td>
+        <td>
+            <a href="{% url 'delete_job' job.id %}" 
+               class="btn btn-danger btn-sm"
+               onclick="return confirm('Delete job?');">
+               Delete
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
